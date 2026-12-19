@@ -15,6 +15,19 @@ class DetailScreen extends StatefulWidget {
 }
 
 class _DetailScreenState extends State<DetailScreen> {
+
+  // Lifecycle listener
+  final _app = AppLifecycleListener(
+    onPause: () => debugPrint('App: paused'),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    debugPrint('Detail: initState');
+  }
+
+  // ส่งผลลัพธ์กลับ Home
   void _done() {
     Navigator.pop(context, true);
   }
@@ -34,5 +47,12 @@ class _DetailScreenState extends State<DetailScreen> {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _app.dispose();
+    debugPrint('Detail: dispose');
+    super.dispose();
   }
 }
